@@ -19,17 +19,21 @@
     <link rel="stylesheet" href="style/newstyle.css" />
     <link rel="stylesheet" href="style/InnerHero.css" />
     <link rel="stylesheet" href="style/FAQ.css" />
+    <link rel="stylesheet" href="style/CardListing.css" />
     <link rel="stylesheet" href="style/newhero.css" />
-    <link rel="stylesheet" href="style/service-dietary.css" />
 
     <style>
       .dietary-grid {
         grid-template-columns: repeat(2, 1fr);
       }
+      .story {
+        padding: 60px 0px;
+      }
 
       /* ===== TEAM ===== */
       .team{padding:0px 0 70px 0;background:var(--white);}
       .team-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;}
+      .digita-team .team-grid{grid-template-columns:repeat(3,1fr)}
       .person{background:var(--cream);border-radius:var(--radius-lg);padding:32px 32px;display:flex;gap:24px;align-items:flex-start;border:1px solid var(--cream-2);transition:transform .4s var(--ease), box-shadow .4s var(--ease), background .4s;}
       .person:hover{transform:translateY(-6px);box-shadow:var(--shadow-card);background:var(--white);}
       .avatar{width:86px;height:86px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:var(--white);font-family:var(--font-display);font-weight:700;font-size:1.9rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 10px 24px -10px rgba(209,39,100,.6);border:4px solid var(--white);}
@@ -302,6 +306,11 @@
       <div class="c">
         <div class="hero-a-box reveal">
           <div class="hero-a-text">
+            <div class="pd-breadcrumbs">
+              <a href="index.html">Home</a>
+              <span class="sep">/</span>
+              <a href="#" class="current">About</a>
+            </div>
             <span class="sec-lbl">About iCakes</span>
             <h1 class="sec-ttl">About <em>Irresistible Cakes (iCakes)</em></h1>
             <p>
@@ -473,11 +482,91 @@
               Our Story: Baking <em>Since 1962</em>
             </h2>
             <p style="color: var(--gray-txt);margin-top: 18px;line-height: 1.75;">
-              Since 1962, Irresistible Cakes (iCakes) has been part of the GTA's celebration industry. What began as a single bakery has grown into multiple pickup locations across Toronto and the surrounding GTA, while cake production remains centralized in our <strong>100% nut-free production facility.</strong>
+              Our story began in 1962 with a passion for baking and the delight of sharing in the important events of life. From a single bakery, we've grown over six decades into Irresistible Cakes (iCakes), serving families and communities throughout the Greater Toronto Area. Over the years, many generations of customers have relied on iCakes for cakes that add something special to their birthdays, weddings, anniversaries, and other family gatherings.
             </p>
             <p style="color: var(--gray-txt);margin-top: 18px;line-height: 1.75;">
-              This means cakes picked up from different locations come from the same kitchen and follow the same production standards. It has allowed the business to expand its reach while keeping the focus on consistency for more than six decades.
+              Our baking traditions carry forward through the Italian-style sponge cakes, our signature custards, and our wide range of flavors. As the company expanded, so too did our ability to serve different communities. Today, customers can purchase their cakes from different locations in the GTA, while all the cakes are baked in our central 100% nut-free production facility. This keeps production centralized, which allows us to ensure consistent preparation procedures and high-quality products, regardless of the location in the GTA where customers pick up their cakes.
             </p>
+            <p style="color: var(--gray-txt);margin-top: 18px;line-height: 1.75;">
+              More than 60 years later, our journey continues with the same mission with which it started – to bake cakes that find their way to the table and become part of important life events.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cardSection">
+      <div class="c">
+        <div class="section-head reveal dietary-hd">
+          <p class="sec-lbl">Cakes & Desserts</p>
+          <h2 class="sec-ttl">Cakes & Desserts for<em> Every Occasion</em></h2>
+          <p style="color: var(--gray-txt); margin-top: 18px; line-height: 1.75">
+            iCakes creates a wide range of cakes and desserts for celebrations, events, and businesses — from fully custom celebration cakes to wedding cakes, cupcakes, cookies, and cake pops.
+          </p>
+          <p style="color: var(--gray-txt); margin-top: 18px; line-height: 1.75">
+            Some designs are ready to order from the catalogue, while others are created from scratch around a specific occasion, theme, or design idea. 
+          </p>
+        </div>
+        <div class="cardListing">
+          <div class="card">
+            <figure>
+              <img src="https://www.icakes.ca/upload/category/wedding-cakes.png" alt="" srcset="">
+            </figure>
+            <h2>Wedding Cakes Toronto</h2>
+          </div>
+          <div class="card">
+            <figure>
+              <img src="https://www.icakes.ca/upload/category/birthday-cake.png" alt="" srcset="">
+            </figure>
+            <h2>Custom Birthday Cakes in Toronto</h2>
+          </div>
+          <div class="card">
+            <figure>
+              <img src="https://www.icakes.ca/upload/category/kids-birthday-cake.png" alt="" srcset="">
+            </figure>
+            <h2>Kids Birthday Cakes</h2>
+          </div>
+          <div class="card">
+            <figure>
+              <img src="https://www.icakes.ca/upload/category/corporate-cakes.png" alt="" srcset="">
+            </figure>
+            <h2>Corporate Cakes</h2>
+          </div>
+          <div class="card">
+            <figure>
+              <img src="https://www.icakes.ca/upload/category/religious-cakes.png" alt="" srcset="">
+            </figure>
+            <h2>Religious Cakes</h2>
+          </div>
+          <div class="card">
+            <figure>
+              <img src="https://www.icakes.ca/upload/category/graduation-cake.png" alt="" srcset="">
+            </figure>
+            <h2>Graduation Cakes</h2>
+          </div>
+          <div class="card">
+            <figure>
+              <img src="https://www.icakes.ca/upload/category/wedding-cakes.png" alt="" srcset="">
+            </figure>
+            <h2>Wedding Cakes Toronto</h2>
+          </div>
+          <div class="card">
+            <figure>
+              <img src="https://www.icakes.ca/upload/category/birthday-cake.png" alt="" srcset="">
+            </figure>
+            <h2>Custom Birthday Cakes in Toronto</h2>
+          </div>
+          <div class="card">
+            <figure>
+              <img src="https://www.icakes.ca/upload/category/kids-birthday-cake.png" alt="" srcset="">
+            </figure>
+            <h2>Kids Birthday Cakes</h2>
+          </div>
+          <div class="card">
+            <figure>
+              <img src="https://www.icakes.ca/upload/category/corporate-cakes.png" alt="" srcset="">
+            </figure>
+            <h2>Corporate Cakes</h2>
           </div>
         </div>
       </div>
@@ -711,6 +800,50 @@
                 <li>Active figure in the local cultural and social community</li>
               </ul>
               <a class="btn btn-o" href="#" target="_blank" rel="noopener">Follow Srijeet on Facebook <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Meet The Team -->
+    <section class="team digita-team">
+      <div class="c">
+        <div class="section-head reveal locs-hd">
+          <span class="sec-lbl"> Marketing & Digital Team</span>
+          <h2 class="sec-ttl">Meet Our Marketing & Digital Team</h2>
+        </div>
+    
+        <div class="team-grid reveal-stagger">
+          <article class="person">
+            <div class="avatar">
+              <img src="https://www.icakes.ca/upload/author-alex-profile.jpeg" alt="Author Profile">
+            </div>
+            <div>
+              <h3>Vimal Pandey</h3>
+              <span class="role">Marketing Manager</span>
+              <p>Supervises marketing approaches and campaigns by increasing brand awareness and making real connections with consumers.</p>
+            </div>
+          </article>
+          <article class="person">
+            <div class="avatar">
+              <img src="https://www.icakes.ca/upload/author-alex-profile.jpeg" alt="Author Profile">
+            </div>
+            <div>
+              <h3>Mohit</h3>
+              <span class="role">SEO Expert</span>
+              <p>Enjoys organic growth, increasing the visibility of searches and reaching more people for our service online.</p>
+            </div>
+          </article>
+
+          <article class="person">
+            <div class="avatar">
+              <img src="https://www.icakes.ca/upload/author-alex-profile.jpeg" alt="Author Profile">
+            </div>
+            <div>
+              <h3>Hammad </h3>
+              <span class="role">Web Developer</span>
+              <p>Concerned with web development and functionality issues.</p>
             </div>
           </article>
         </div>
