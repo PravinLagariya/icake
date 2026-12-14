@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book a FREE Cake Sampling & Consultation | iCakes Woodbridge</title>
+<meta name="description" content="Book a free cake sampling and consultation at the iCakes Woodbridge showroom, 23-4040 Steeles Ave W. Taste flavours, explore designs and plan your wedding or custom cake in person.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  /* ===== Design tokens (as supplied) ===== */
+  :root {
+    --primary: #d12764;
+    --primary-dark: #a81e51;
+    --primary-light: #f8a5c2;
+    --cream: #fff8fa;
+    --blush: #fdeef3;
+    --charcoal: #241b2f;
+    --radius-lg: 28px;
+    --radius-md: 18px;
+    --radius-sm: 10px;
+    --shadow-soft: 0 20px 60px -20px rgba(41, 44, 129, 0.25);
+    --shadow-card: 0 10px 30px -10px rgba(209, 39, 100, 0.18);
+    --ease: cubic-bezier(0.16, 0.84, 0.44, 1);
+    --gold: #e2327d;
+    --gold-l: #f06fa5;
+    --gold-pale: #fde8f2;
+    --choco: #1e1b2e;
+    --choco-mid: #565765;
+    --cream: #fdf8fb;
+    --cream-2: #f5eef5;
+    --white: #ffffff;
+  }
+  :root{ --font-display:'Fraunces', serif; --font-body:'Plus Jakarta Sans', sans-serif; --hdr-h:84px; --err:#c2255c; }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{font-family:var(--font-body);color:var(--choco);background:var(--cream);-webkit-font-smoothing:antialiased;}
+  img{max-width:100%;display:block;background:var(--blush);}
+  a{text-decoration:none;color:inherit;}
+  ul{list-style:none;}
+  button,input,select,textarea{font-family:inherit;}
+  button{cursor:pointer;border:none;background:none;}
+  h1,h2,h3,h4{font-family:var(--font-display);font-weight:600;line-height:1.16;color:var(--choco);}
+  .c{width:100%;max-width:1200px;margin:0 auto;padding:0 24px;}
+  section{position:relative;}
+  :focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px;}
+
+  .eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:.76rem;letter-spacing:.13em;text-transform:uppercase;color:var(--primary);font-weight:700;margin-bottom:12px;}
+  .eyebrow svg{width:15px;height:15px;}
+  .btn{display:inline-flex;align-items:center;gap:9px;padding:14px 26px;border-radius:100px;font-weight:800;font-size:.86rem;transition:transform .3s var(--ease), box-shadow .3s var(--ease), background .3s var(--ease), color .3s var(--ease);white-space:nowrap;}
+  .btn svg{width:15px;height:15px;transition:transform .3s;}
+  .btn:hover svg.arr{transform:translateX(4px);}
+  .btn-primary{background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:var(--white);box-shadow:0 12px 26px -8px rgba(209,39,100,.5);}
+  .btn-primary:hover{transform:translateY(-2px);}
+  .btn-line{border:1.5px solid rgba(255,255,255,.7);color:var(--white);}
+  .btn-line:hover{background:rgba(255,255,255,.16);}
+  .btn-outline{border:1.5px solid var(--choco);color:var(--choco);background:var(--white);}
+  .btn-outline:hover{background:var(--choco);color:var(--white);}
+
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .75s var(--ease), transform .75s var(--ease);}
+  .reveal.in{opacity:1;transform:translateY(0);}
+  .reveal-stagger > *{opacity:0;transform:translateY(20px);transition:opacity .6s var(--ease), transform .6s var(--ease);}
+  .reveal-stagger.in > *{opacity:1;transform:translateY(0);}
+  .reveal-stagger.in > *:nth-child(1){transition-delay:.04s} .reveal-stagger.in > *:nth-child(2){transition-delay:.1s}
+  .reveal-stagger.in > *:nth-child(3){transition-delay:.16s} .reveal-stagger.in > *:nth-child(4){transition-delay:.22s}
+
+  /* ===== HEADER ===== */
+  header.hdr{position:fixed;top:0;left:0;width:100%;z-index:1000;background:transparent;transition:background .4s var(--ease), box-shadow .4s var(--ease);}
+  header.hdr.scrolled{background:rgba(253,248,251,.94);backdrop-filter:blur(14px) saturate(160%);box-shadow:0 4px 30px -10px rgba(36,27,47,.15);}
+  .hdr-i{display:flex;align-items:center;justify-content:space-between;gap:24px;height:var(--hdr-h);}
+  .logo img{height:38px;width:auto;background:transparent;filter:brightness(0) invert(1);transition:height .4s var(--ease);}
+  header.hdr.scrolled .logo img{height:32px;filter:none;}
+  .main-nav{display:flex;align-items:center;gap:28px;}
+  .nav-link{font-weight:600;font-size:.88rem;color:var(--white);position:relative;padding:4px 0;transition:color .4s;white-space:nowrap;}
+  header.hdr.scrolled .nav-link{color:var(--charcoal);}
+  .nav-link::after{content:'';position:absolute;left:0;bottom:-3px;width:0;height:2px;background:var(--gold);transition:width .35s var(--ease);}
+  .nav-link:hover::after{width:100%;}
+  .nav-cta{display:flex;align-items:center;gap:12px;}
+  .btn-chat{background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:var(--white);padding:11px 18px;font-size:.82rem;border-radius:100px;font-weight:700;box-shadow:0 10px 22px -8px rgba(209,39,100,.5);}
+  .burger{display:none;flex-direction:column;justify-content:center;gap:5px;width:40px;height:40px;flex-shrink:0;z-index:1200;}
+  .burger span{height:2.5px;width:22px;background:var(--white);border-radius:2px;transition:.4s var(--ease);}
+  header.hdr.scrolled .burger span{background:var(--charcoal);}
+  .burger.open span{background:var(--charcoal) !important;}
+  .burger.open span:nth-child(1){transform:translateY(7.5px) rotate(45deg);}
+  .burger.open span:nth-child(2){opacity:0;}
+  .burger.open span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg);}
+  @media (max-width:1000px){.main-nav{display:none;}.burger{display:flex;}}
+  .nav-drawer{position:fixed;top:0;right:0;height:100vh;width:min(320px,84vw);background:var(--white);z-index:1100;padding:calc(var(--hdr-h) + 20px) 28px 28px;display:flex;flex-direction:column;gap:22px;transform:translateX(100%);transition:transform .5s var(--ease);box-shadow:-14px 0 50px rgba(0,0,0,.15);}
+  .nav-drawer.open{transform:translateX(0);}
+  .drawer-links a{display:block;font-family:var(--font-display);font-weight:600;font-size:1.05rem;color:var(--choco);padding:10px 0;border-bottom:1px solid var(--cream-2);}
+  .scrim{position:fixed;inset:0;background:rgba(30,27,46,.5);z-index:1050;opacity:0;visibility:hidden;transition:.4s var(--ease);}
+  .scrim.show{opacity:1;visibility:visible;}
+  @media (min-width:1001px){.nav-drawer,.scrim{display:none;}}
+
+  /* ===== HERO ===== */
+  .hero{position:relative;overflow:hidden;background:linear-gradient(120deg,var(--choco) 0%, var(--charcoal) 55%, var(--primary-dark) 140%);}
+  .hero::before{content:'';position:absolute;inset:0;background-image:radial-gradient(circle at 10% 20%, rgba(255,255,255,.07), transparent 45%),radial-gradient(circle at 92% 85%, rgba(240,111,165,.24), transparent 45%);}
+  .hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center;padding:calc(var(--hdr-h) + 44px) 0 96px;}
+  .crumb{font-size:.82rem;color:rgba(255,255,255,.75);font-weight:600;margin-bottom:20px;}
+  .crumb a:hover{color:var(--gold-l);}
+  .crumb span.sep{margin:0 8px;opacity:.5;}
+  .crumb .cur{color:var(--gold-l);}
+  .free-tag{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:var(--white);font-weight:800;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;padding:8px 16px;border-radius:100px;margin-bottom:18px;box-shadow:0 10px 24px -10px rgba(226,50,125,.7);}
+  .free-tag svg{width:14px;height:14px;}
+  .hero h1{color:var(--white);font-size:clamp(2.1rem,4.8vw,3.4rem);margin-bottom:16px;letter-spacing:-.01em;}
+  .hero h1 em{color:var(--gold-l);font-style:italic;font-weight:500;}
+  .hero p{color:rgba(255,255,255,.88);font-size:1.04rem;line-height:1.8;max-width:560px;margin-bottom:28px;}
+  .hero-actions{display:flex;gap:14px;flex-wrap:wrap;}
+  .mosaic{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:200px 200px;gap:14px;}
+  .mosaic .m{border-radius:22px;overflow:hidden;box-shadow:0 20px 40px -18px rgba(0,0,0,.55);border:3px solid rgba(255,255,255,.16);}
+  .mosaic .m img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease);}
+  .mosaic .m:hover img{transform:scale(1.08);}
+  .mosaic .m:nth-child(1){grid-row:span 2;}
+  .mosaic .m:nth-child(2){transform:translateY(-14px);}
+  .mosaic .m:nth-child(3){transform:translateY(8px);}
+  @media (max-width:900px){.hero-grid{grid-template-columns:1fr;gap:36px;padding-bottom:84px;}.mosaic{grid-template-rows:150px 150px;}}
+
+  /* quick facts strip */
+  .facts{position:relative;z-index:5;margin-top:-54px;}
+  .facts-box{background:var(--white);border-radius:var(--radius-lg);box-shadow:var(--shadow-soft);display:grid;grid-template-columns:repeat(3,1fr);overflow:hidden;}
+  .fact{display:flex;gap:16px;align-items:center;padding:24px 28px;border-right:1px solid var(--cream-2);}
+  .fact:last-child{border-right:none;}
+  .fact .ico{width:50px;height:50px;border-radius:14px;background:var(--gold-pale);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .fact .ico svg{width:24px;height:24px;stroke:var(--primary);}
+  .fact small{display:block;font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;font-weight:800;color:var(--choco-mid);margin-bottom:3px;}
+  .fact b{font-size:.95rem;color:var(--choco);font-weight:700;line-height:1.4;}
+  @media (max-width:860px){.facts-box{grid-template-columns:1fr;}.fact{border-right:none;border-bottom:1px solid var(--cream-2);}.fact:last-child{border-bottom:none;}}
+
+  /* ===== BOOKING ===== */
+  .booking{padding:90px 0 80px;}
+  .booking-head{text-align:center;max-width:720px;margin:0 auto 46px;}
+  .booking-head h2{font-size:clamp(1.8rem,3.6vw,2.5rem);margin-bottom:12px;}
+  .booking-head h2 em{color:var(--primary);font-style:normal;}
+  .booking-head p{color:var(--choco-mid);font-size:1rem;line-height:1.75;}
+  .booking-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:30px;align-items:start;}
+
+  /* info column */
+  .info-col{position:sticky;top:calc(var(--hdr-h) + 10px);display:flex;flex-direction:column;gap:22px;}
+  .card{background:var(--white);border-radius:var(--radius-lg);box-shadow:var(--shadow-card);padding:30px 28px;border:1px solid var(--gold-pale);}
+  .card h3{font-size:1.2rem;margin-bottom:16px;display:flex;align-items:center;gap:10px;}
+  .card h3 svg{width:22px;height:22px;stroke:var(--primary);}
+  .addr{display:flex;gap:12px;align-items:flex-start;background:var(--cream);border-radius:14px;padding:14px 16px;margin-bottom:18px;}
+  .addr svg{width:20px;height:20px;stroke:var(--primary);flex-shrink:0;margin-top:2px;}
+  .addr b{display:block;font-size:.92rem;}
+  .addr span{font-size:.84rem;color:var(--choco-mid);}
+  .hours{display:flex;flex-direction:column;gap:8px;}
+  .hours li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;background:var(--cream);font-size:.9rem;transition:background .3s, transform .3s var(--ease);}
+  .hours li span:first-child{font-weight:700;color:var(--choco);}
+  .hours li span:last-child{color:var(--choco-mid);font-weight:600;}
+  .hours li.today{background:var(--gold-pale);}
+  .hours li.today span:first-child::after{content:'Today';margin-left:8px;background:var(--gold);color:var(--white);font-size:.6rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;padding:3px 8px;border-radius:100px;}
+  .hours-note{font-size:.8rem;color:var(--choco-mid);line-height:1.65;margin-top:14px;}
+  .bring{display:flex;flex-direction:column;gap:11px;}
+  .bring li{display:flex;gap:12px;font-size:.9rem;color:var(--choco-mid);line-height:1.6;}
+  .bring li svg{width:20px;height:20px;stroke:var(--primary);flex-shrink:0;margin-top:1px;}
+  .help-line{background:linear-gradient(135deg,var(--choco),var(--charcoal) 60%,var(--primary-dark) 160%);border-radius:var(--radius-md);padding:22px 24px;color:var(--white);}
+  .help-line p{font-size:.88rem;color:rgba(255,255,255,.85);line-height:1.65;margin-bottom:14px;}
+  .help-line .row{display:flex;gap:10px;flex-wrap:wrap;}
+  .help-line a{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);border-radius:100px;padding:9px 16px;font-size:.8rem;font-weight:800;transition:background .3s;}
+  .help-line a:hover{background:rgba(255,255,255,.22);}
+  @media (max-width:960px){.booking-grid{grid-template-columns:1fr;}.info-col{position:static;}}
+
+  /* form */
+  .form-card{background:var(--white);border-radius:var(--radius-lg);box-shadow:var(--shadow-soft);padding:42px 40px;border:1px solid var(--gold-pale);}
+  .fs{margin-bottom:34px;}
+  .fs-head{display:flex;align-items:center;gap:14px;margin-bottom:18px;}
+  .fs-n{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:var(--white);font-family:var(--font-display);font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 8px 16px -8px rgba(209,39,100,.55);}
+  .fs-head h3{font-size:1.2rem;}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .fld{margin-bottom:16px;}
+  .fld label{display:block;font-size:.8rem;font-weight:800;color:var(--choco);margin-bottom:8px;}
+  .fld label .opt{font-weight:600;color:var(--choco-mid);}
+  .inp,.sel,.txt{width:100%;border:1.5px solid var(--cream-2);background:var(--cream);border-radius:14px;padding:0 16px;height:52px;font-size:.95rem;color:var(--choco);transition:border-color .3s, box-shadow .3s, background .3s;}
+  .txt{height:auto;min-height:110px;padding:14px 16px;resize:vertical;line-height:1.6;}
+  .sel{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23565765' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;padding-right:42px;cursor:pointer;}
+  .inp:focus,.sel:focus,.txt:focus{outline:none;border-color:var(--gold);background:var(--white);box-shadow:0 0 0 4px rgba(226,50,125,.13);}
+  .fld.has-error .inp,.fld.has-error .sel,.fld.has-error .txt{border-color:var(--err);background:#fff5f8;}
+  .err{display:none;font-size:.76rem;font-weight:700;color:var(--err);margin-top:6px;}
+  .fld.has-error .err{display:block;}
+  .hp{position:absolute;left:-9999px;opacity:0;height:0;width:0;}
+
+  /* next available */
+  .next-label{font-size:.78rem;font-weight:800;color:var(--choco-mid);margin:2px 0 10px;text-transform:uppercase;letter-spacing:.07em;}
+  .date-chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px;}
+  .dchip{border:1.5px solid var(--cream-2);background:var(--cream);border-radius:14px;padding:10px 16px;text-align:center;min-width:88px;transition:border-color .3s, background .3s, transform .3s var(--ease), box-shadow .3s;}
+  .dchip b{display:block;font-size:.66rem;text-transform:uppercase;letter-spacing:.09em;color:var(--primary);font-weight:800;}
+  .dchip span{display:block;font-family:var(--font-display);font-weight:700;font-size:1.05rem;color:var(--choco);}
+  .dchip:hover{border-color:var(--primary-light);transform:translateY(-3px);}
+  .dchip.active{background:linear-gradient(135deg,var(--gold),var(--primary-dark));border-color:transparent;box-shadow:0 12px 22px -10px rgba(209,39,100,.65);}
+  .dchip.active b,.dchip.active span{color:var(--white);}
+
+  /* slots */
+  .slots-wrap{background:var(--cream);border-radius:var(--radius-md);padding:18px 18px 8px;border:1px dashed var(--primary-light);}
+  .slots-title{font-size:.8rem;font-weight:800;color:var(--choco);margin-bottom:12px;}
+  .slots-empty{font-size:.88rem;color:var(--choco-mid);line-height:1.6;padding-bottom:12px;}
+  .slots{display:flex;flex-wrap:wrap;gap:9px;padding-bottom:10px;}
+  .slot{position:relative;}
+  .slot input{position:absolute;opacity:0;pointer-events:none;}
+  .slot span{display:block;padding:11px 16px;border-radius:12px;background:var(--white);border:1.5px solid var(--cream-2);font-size:.86rem;font-weight:700;color:var(--choco);cursor:pointer;transition:all .25s var(--ease);}
+  .slot span:hover{border-color:var(--primary-light);transform:translateY(-2px);}
+  .slot input:checked + span{background:var(--gold);border-color:var(--gold);color:var(--white);box-shadow:0 10px 18px -10px rgba(226,50,125,.7);}
+  .slot input:focus-visible + span{outline:3px solid var(--primary-light);outline-offset:2px;}
+  .slot.disabled span{opacity:.4;cursor:not-allowed;text-decoration:line-through;}
+  #slotErr{margin-top:0;padding-bottom:10px;}
+  .slots-wrap.has-error{border-color:var(--err);background:#fff5f8;}
+
+  /* flavour chips */
+  .fl-chips{display:flex;flex-wrap:wrap;gap:9px;}
+  .fl{position:relative;}
+  .fl input{position:absolute;opacity:0;pointer-events:none;}
+  .fl span{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:100px;background:var(--cream);border:1.5px solid var(--cream-2);font-size:.84rem;font-weight:700;color:var(--choco-mid);cursor:pointer;transition:all .25s var(--ease);}
+  .fl span::before{content:'+';font-weight:800;color:var(--primary);}
+  .fl input:checked + span{background:var(--gold-pale);border-color:var(--gold);color:var(--primary-dark);}
+  .fl input:checked + span::before{content:'✓';}
+  .fl input:focus-visible + span{outline:3px solid var(--primary-light);outline-offset:2px;}
+
+  .consent{display:flex;gap:12px;align-items:flex-start;margin:6px 0 22px;cursor:pointer;}
+  .consent input{appearance:none;-webkit-appearance:none;width:20px;height:20px;border-radius:5px;border:1.8px solid #8c8a99;background:var(--white);flex-shrink:0;margin-top:2px;position:relative;cursor:pointer;transition:background .25s,border-color .25s;}
+  .consent input:checked{background:var(--gold);border-color:var(--gold);}
+  .consent input:checked::after{content:'';position:absolute;left:5.5px;top:1.5px;width:5px;height:10px;border:solid #fff;border-width:0 2.2px 2.2px 0;transform:rotate(45deg);}
+  .consent span{font-size:.82rem;line-height:1.6;color:var(--choco-mid);}
+  .consent a{color:var(--primary);font-weight:700;text-decoration:underline;text-underline-offset:2px;}
+  .submit{width:100%;height:60px;border-radius:16px;font-weight:800;font-size:1.02rem;color:var(--white);background:linear-gradient(135deg,var(--gold),var(--primary-dark));box-shadow:0 14px 28px -10px rgba(209,39,100,.6);display:flex;align-items:center;justify-content:center;gap:10px;transition:transform .3s var(--ease), box-shadow .3s var(--ease), opacity .3s;}
+  .submit:hover{transform:translateY(-2px);}
+  .submit:disabled{opacity:.7;cursor:progress;transform:none;}
+  .spin{width:18px;height:18px;border-radius:50%;border:2.5px solid rgba(255,255,255,.4);border-top-color:#fff;animation:spin .7s linear infinite;display:none;}
+  .submit.loading .spin{display:block;}
+  @keyframes spin{to{transform:rotate(360deg);}}
+  .form-foot{text-align:center;font-size:.78rem;color:var(--choco-mid);margin-top:14px;}
+  @media (max-width:640px){.form-card{padding:30px 22px;}.row2{grid-template-columns:1fr;gap:0;}}
+
+  /* success */
+  .success{display:none;text-align:center;padding:20px 6px;}
+  .form-card.done form{display:none;}
+  .form-card.done .success{display:block;animation:fadeUp .6s var(--ease);}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:none;}}
+  .tick{width:92px;height:92px;margin:0 auto 20px;}
+  .tick circle{fill:none;stroke:var(--gold);stroke-width:4;stroke-dasharray:260;stroke-dashoffset:260;animation:draw .7s var(--ease) .1s forwards;}
+  .tick path{fill:none;stroke:var(--gold);stroke-width:6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:70;stroke-dashoffset:70;animation:draw .45s var(--ease) .65s forwards;}
+  @keyframes draw{to{stroke-dashoffset:0;}}
+  .success h3{font-size:1.7rem;margin-bottom:10px;}
+  .success > p{color:var(--choco-mid);font-size:.96rem;line-height:1.75;max-width:460px;margin:0 auto 22px;}
+  .summary{background:var(--cream);border-radius:var(--radius-md);padding:6px 22px;text-align:left;max-width:460px;margin:0 auto 24px;}
+  .summary div{display:flex;justify-content:space-between;gap:14px;padding:13px 0;border-bottom:1px dashed var(--primary-light);font-size:.9rem;}
+  .summary div:last-child{border-bottom:none;}
+  .summary span{color:var(--choco-mid);font-weight:600;}
+  .summary b{color:var(--choco);text-align:right;}
+  .success-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+
+  /* ===== WHAT TO EXPECT ===== */
+  .expect{padding:20px 0 100px;}
+  .expect-head{text-align:center;max-width:700px;margin:0 auto 38px;}
+  .expect-head h2{font-size:clamp(1.65rem,3.3vw,2.3rem);margin-bottom:12px;}
+  .expect-head p{color:var(--choco-mid);line-height:1.75;font-size:.98rem;}
+  .expect-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+  .ex{background:var(--white);border-radius:var(--radius-md);padding:30px 24px;box-shadow:0 8px 24px -14px rgba(36,27,47,.18);transition:transform .4s var(--ease), box-shadow .4s var(--ease);position:relative;overflow:hidden;}
+  .ex:hover{transform:translateY(-8px);box-shadow:var(--shadow-card);}
+  .ex::before{content:'';position:absolute;left:0;top:0;width:100%;height:4px;background:linear-gradient(90deg,var(--primary),var(--gold-l));transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease);}
+  .ex:hover::before{transform:scaleX(1);}
+  .ex .ico{width:54px;height:54px;border-radius:16px;background:var(--gold-pale);display:flex;align-items:center;justify-content:center;margin-bottom:16px;}
+  .ex .ico svg{width:26px;height:26px;stroke:var(--primary);}
+  .ex h3{font-size:1.08rem;margin-bottom:8px;}
+  .ex p{color:var(--choco-mid);font-size:.88rem;line-height:1.7;}
+  @media (max-width:980px){.expect-grid{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:520px){.expect-grid{grid-template-columns:1fr;}}
+
+  /* ===== FOOTER ===== */
+  footer{background:var(--choco);color:rgba(255,255,255,.75);padding:60px 0 24px;}
+  .footer-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:36px;margin-bottom:40px;}
+  .footer-brand p{font-size:.86rem;line-height:1.7;color:rgba(255,255,255,.55);max-width:300px;margin:12px 0;}
+  .footer-brand .flogo{color:var(--white);font-family:var(--font-display);font-weight:700;font-size:1.15rem;}
+  .footer-col h4{color:var(--white);font-family:var(--font-display);font-size:.98rem;margin-bottom:14px;}
+  .footer-col ul li{margin-bottom:9px;}
+  .footer-col ul a{font-size:.84rem;color:rgba(255,255,255,.6);}
+  .footer-col ul a:hover{color:var(--gold-l);}
+  .footer-bottom{border-top:1px solid rgba(255,255,255,.1);padding-top:20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:.76rem;color:rgba(255,255,255,.45);}
+  @media (max-width:760px){.footer-grid{grid-template-columns:1fr;}.booking{padding:68px 0 60px;}.expect{padding-bottom:68px;}}
+  @media (prefers-reduced-motion: reduce){*{animation-duration:.001ms !important;transition-duration:.001ms !important;}.tick circle,.tick path{stroke-dashoffset:0;}}
+</style>
+</head>
+<body>
+
+<header class="hdr" id="siteHeader">
+  <div class="c hdr-i">
+    <a href="index.html" class="logo"><img src="https://www.icakes.ca/assets/logo/irresistible-cake.webp" alt="iCakes"></a>
+    <nav class="main-nav">
+      <a class="nav-link" href="index.html">Home</a>
+      <a class="nav-link" href="about.html">About Us</a>
+      <a class="nav-link" href="#">Cakes</a>
+      <a class="nav-link" href="#">Quality</a>
+      <a class="nav-link" href="#">Flavour</a>
+      <a class="nav-link" href="#">Locations</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="https://wa.me/19056054900" class="btn-chat">Chat with a Cake Expert</a>
+      <button class="burger" id="burger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<div class="scrim" id="scrim"></div>
+<nav class="nav-drawer" id="navDrawer">
+  <div class="drawer-links"><a href="index.html">Home</a><a href="about.html">About Us</a><a href="#">Cakes</a><a href="#">Quality</a><a href="#">Flavour</a><a href="#">Locations</a></div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="c hero-grid">
+    <div>
+      <div class="crumb"><a href="index.html">Home</a><span class="sep">/</span><span class="cur">Appointment</span></div>
+      <span class="free-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2l2.9 6.1L22 9l-5 5 1.2 7L12 17.8 5.8 21 7 14 2 9l7.1-.9z"/></svg>100% Free</span>
+      <h1>Book a Free Cake <em>Sampling &amp; Consultation</em></h1>
+      <p>Free sampling and free consultation at our Woodbridge Showroom, 23-4040 Steeles Ave West. Taste our flavours, explore designs, and plan your wedding or custom cake in person.</p>
+      <div class="hero-actions">
+        <a href="#book" class="btn btn-primary">Book Your Appointment <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+        <a href="tel:+19058502253" class="btn btn-line">Call (905) 850-2253</a>
+      </div>
+    </div>
+    <div class="mosaic" aria-hidden="true">
+      <div class="m"><img src="https://images.unsplash.com/photo-1535141192574-5d4897c12636?auto=format&fit=crop&w=700&q=75" alt=""></div>
+      <div class="m"><img src="https://images.unsplash.com/photo-1519654793190-2301a7ee76d7?auto=format&fit=crop&w=500&q=75" alt=""></div>
+      <div class="m"><img src="https://images.unsplash.com/photo-1621303837174-89787a7d4729?auto=format&fit=crop&w=500&q=75" alt=""></div>
+    </div>
+  </div>
+</section>
+
+<div class="facts">
+  <div class="c">
+    <div class="facts-box reveal">
+      <div class="fact"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><circle cx="12" cy="10" r="3"/><path d="M12 22s7-6.5 7-12a7 7 0 10-14 0c0 5.5 7 12 7 12z"/></svg></div><div><small>Where</small><b>Woodbridge Showroom<br>23-4040 Steeles Ave W</b></div></div>
+      <div class="fact"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg></div><div><small>When</small><b>Tuesday, Friday,<br>Saturday &amp; Sunday</b></div></div>
+      <div class="fact"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M12 21s-7-4.35-9.5-8.5C.5 8.5 3 5 6.5 5c2 0 3.5 1 5.5 3 2-2 3.5-3 5.5-3C21 5 23.5 8.5 21.5 12.5 19 16.65 12 21 12 21z"/></svg></div><div><small>Cost</small><b>Free — no obligation</b></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- BOOKING -->
+<section class="booking" id="book">
+  <div class="c">
+    <div class="booking-head reveal">
+      <span class="eyebrow" style="justify-content:center;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg>Reserve Your Time</span>
+      <h2>Book An <em>Appointment</em></h2>
+      <p>Make an appointment for FREE cake sampling and consultation. Choose a day and time below and tell us a little about your celebration.</p>
+    </div>
+
+    <div class="booking-grid">
+
+      <!-- INFO -->
+      <aside class="info-col">
+        <div class="card reveal">
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>Sampling Hours</h3>
+          <div class="addr"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><circle cx="12" cy="10" r="3"/><path d="M12 22s7-6.5 7-12a7 7 0 10-14 0c0 5.5 7 12 7 12z"/></svg><div><b>Woodbridge Showroom</b><span>23-4040 Steeles Ave West</span></div></div>
+          <ul class="hours" id="hoursList">
+            <li data-day="2"><span>Tuesday</span><span>1:30 PM – 5:30 PM</span></li>
+            <li data-day="5"><span>Friday</span><span>1:30 PM – 5:30 PM</span></li>
+            <li data-day="6"><span>Saturday</span><span>10:30 AM – 5:30 PM</span></li>
+            <li data-day="0"><span>Sunday</span><span>10:00 AM – 11:00 AM</span></li>
+          </ul>
+          <p class="hours-note">Free sampling &amp; free consultation. Pick a date on the right and the available times will appear.</p>
+        </div>
+
+        <div class="card reveal">
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 01-2 2H6a2 2 0 01-2-2V5a2 2 0 012-2h9"/></svg>What to Bring</h3>
+          <ul class="bring">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg>Your occasion and approximate guest count</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg>Any design references you've saved</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg>Dietary requirements to confirm upfront</li>
+          </ul>
+        </div>
+
+        <div class="help-line reveal">
+          <p>Prefer to talk it through? Reach the team directly.</p>
+          <div class="row"><a href="tel:+19058502253">Call</a><a href="https://wa.me/19056054900" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:info@icakes.ca">Email</a></div>
+        </div>
+      </aside>
+
+      <!-- FORM -->
+      <div class="form-card reveal" id="formCard">
+        <form id="apptForm" novalidate>
+          <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+          <div class="fs">
+            <div class="fs-head"><span class="fs-n">1</span><h3>Your Details</h3></div>
+            <div class="row2">
+              <div class="fld" id="f-name"><label for="name">Full name</label><input class="inp" id="name" name="name" type="text" autocomplete="name" placeholder="Your full name"><div class="err">Please enter your name.</div></div>
+              <div class="fld" id="f-phone"><label for="phone">Phone</label><input class="inp" id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="506-234-5678"><div class="err">Please enter a valid 10-digit phone number.</div></div>
+            </div>
+            <div class="fld" id="f-email"><label for="email">Email</label><input class="inp" id="email" name="email" type="email" autocomplete="email" placeholder="you@email.com"><div class="err">Please enter a valid email address.</div></div>
+          </div>
+
+          <div class="fs">
+            <div class="fs-head"><span class="fs-n">2</span><h3>Your Celebration</h3></div>
+            <div class="row2">
+              <div class="fld" id="f-type"><label for="type">Occasion</label>
+                <select class="sel" id="type" name="type">
+                  <option value="">Select an occasion</option>
+                  <option>Wedding cake</option><option>Birthday cake</option><option>Anniversary cake</option><option>Kids' birthday cake</option><option>Corporate / office event</option><option>Religious occasion</option><option>Other custom cake</option>
+                </select><div class="err">Please choose an occasion.</div></div>
+              <div class="fld"><label for="guests">Approx. guests <span class="opt">(optional)</span></label><input class="inp" id="guests" name="guests" type="number" min="1" inputmode="numeric" placeholder="e.g. 100"></div>
+            </div>
+            <div class="fld"><label for="eventDate">Event date <span class="opt">(optional)</span></label><input class="inp" id="eventDate" name="eventDate" type="date"></div>
+          </div>
+
+          <div class="fs">
+            <div class="fs-head"><span class="fs-n">3</span><h3>Choose Your Appointment</h3></div>
+            <div class="next-label">Next available days</div>
+            <div class="date-chips" id="dateChips"></div>
+
+            <div class="fld" id="f-date"><label for="apptDate">Or pick a date</label>
+              <input class="inp" id="apptDate" name="apptDate" type="date">
+              <div class="err" id="dateErr">Please choose an available date.</div>
+            </div>
+
+            <div class="slots-wrap" id="slotsWrap">
+              <div class="slots-title" id="slotsTitle">Available times</div>
+              <div class="slots-empty" id="slotsEmpty">Choose a date to see available times.</div>
+              <div class="slots" id="slots" role="radiogroup" aria-label="Available appointment times"></div>
+              <div class="err" id="slotErr">Please select a time.</div>
+            </div>
+          </div>
+
+          <div class="fs">
+            <div class="fs-head"><span class="fs-n">4</span><h3>Flavours You'd Like to Try</h3></div>
+            <div class="fl-chips">
+              <label class="fl"><input type="checkbox" name="flavours" value="French Vanilla"><span>French Vanilla</span></label>
+              <label class="fl"><input type="checkbox" name="flavours" value="Vanilla Fresh Strawberries"><span>Vanilla Fresh Strawberries</span></label>
+              <label class="fl"><input type="checkbox" name="flavours" value="Lemon Raspberry"><span>Lemon Raspberry</span></label>
+              <label class="fl"><input type="checkbox" name="flavours" value="French Chocolate"><span>French Chocolate</span></label>
+              <label class="fl"><input type="checkbox" name="flavours" value="Red Velvet"><span>Red Velvet</span></label>
+            </div>
+            <div class="fld" style="margin-top:20px;"><label for="notes">Anything else we should know? <span class="opt">(optional)</span></label><textarea class="txt" id="notes" name="notes" placeholder="Dietary needs, design ideas, questions…"></textarea></div>
+          </div>
+
+          <label class="consent"><input type="checkbox" id="consent"><span>I agree to be contacted by iCakes about this appointment request. See our <a href="privacy-policy.html" target="_blank" rel="noopener">Privacy Policy</a>.</span></label>
+          <div class="err" id="consentErr" style="margin:-14px 0 18px;">Please tick the box so we can contact you about your appointment.</div>
+
+          <button type="submit" class="submit" id="submitBtn"><span class="spin"></span><span id="submitLabel">Request My Free Appointment</span></button>
+          <p class="form-foot">No payment needed · We'll confirm your time by email</p>
+        </form>
+
+        <!-- success -->
+        <div class="success" aria-live="polite">
+          <svg class="tick" viewBox="0 0 92 92"><circle cx="46" cy="46" r="40"/><path d="M28 47l12 12 24-26"/></svg>
+          <h3>Request received!</h3>
+          <p>Thank you — we've got your request for a free cake sampling and consultation. We'll confirm your time by email shortly.</p>
+          <div class="summary" id="summary"></div>
+          <div class="success-actions">
+            <button type="button" class="btn btn-primary" id="icsBtn">Add to Calendar</button>
+            <a class="btn btn-outline" href="index.html">Back to Home</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT TO EXPECT -->
+<section class="expect">
+  <div class="c">
+    <div class="expect-head reveal">
+      <span class="eyebrow" style="justify-content:center;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l2.9 6.1L22 9l-5 5 1.2 7L12 17.8 5.8 21 7 14 2 9l7.1-.9z"/></svg>At Your Appointment</span>
+      <h2>What Happens at a Cake Consultation</h2>
+      <p>It's simply time set aside to figure out what actually works for your event, before anything is finalized.</p>
+    </div>
+    <div class="expect-grid reveal-stagger">
+      <div class="ex"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><path d="M12 2c3 3 5 6 5 10a5 5 0 11-10 0c0-4 2-7 5-10z"/></svg></div><h3>Taste the Flavours</h3><p>Talk through flavour and filling combinations — and try our favourites.</p></div>
+      <div class="ex"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg></div><h3>Explore Designs</h3><p>Look at design ideas and bring your own references or inspiration photos.</p></div>
+      <div class="ex"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a4 4 0 014-4h6a4 4 0 014 4v2M17 8a3 3 0 010 6"/></svg></div><h3>Right Size &amp; Style</h3><p>Decide the size and style that make sense for your guest count and venue.</p></div>
+      <div class="ex"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg></div><h3>No Pressure</h3><p>It's free and there's no obligation — nothing is finalized until you're ready.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="c">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="flogo">Irresistible Cakes</div>
+        <p>Toronto &amp; the GTA's allergy-safe custom cake bakery since 1962 — nut-free, halal, and lactose-free as standard.</p>
+        <p style="margin-top:-6px;">(905) 850-2253 · <a href="https://wa.me/19056054900" style="color:var(--gold-l);">WhatsApp</a></p>
+      </div>
+      <div class="footer-col"><h4>Showroom</h4><ul><li><a href="#book">Book Cake Sampling</a></li><li><a href="https://www.google.com/maps/dir/?api=1&destination=4040+Steeles+Ave+W+Unit+23+Woodbridge+ON" target="_blank" rel="noopener">Get Directions</a></li><li><a href="#">All Locations</a></li></ul></div>
+      <div class="footer-col"><h4>Explore</h4><ul><li><a href="#">All Cakes</a></li><li><a href="#">Flavours</a></li><li><a href="about.html">About Us</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 Irresistible Cakes (iCakes). All rights reserved.</span><span><a href="privacy-policy.html" style="color:rgba(255,255,255,.45);">Privacy Policy</a></span></div>
+  </div>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  /* header / drawer / reveal */
+  const header = document.getElementById('siteHeader');
+  const burger = document.getElementById('burger'), drawer = document.getElementById('navDrawer'), scrim = document.getElementById('scrim');
+  window.addEventListener('scroll', () => header.classList.toggle('scrolled', window.scrollY > 40));
+  function openD(){ burger.classList.add('open'); drawer.classList.add('open'); scrim.classList.add('show'); document.body.style.overflow='hidden'; }
+  function closeD(){ burger.classList.remove('open'); drawer.classList.remove('open'); scrim.classList.remove('show'); document.body.style.overflow=''; }
+  burger.addEventListener('click', () => drawer.classList.contains('open') ? closeD() : openD());
+  scrim.addEventListener('click', closeD);
+  drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', closeD));
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.1});
+  document.querySelectorAll('.reveal, .reveal-stagger').forEach(el => io.observe(el));
+
+  /* ---------- Sampling hours (0 = Sunday … 6 = Saturday). Times are in minutes from midnight. ---------- */
+  const HOURS = {
+    2: {open: 13*60+30, close: 17*60+30},   // Tuesday   1:30 PM – 5:30 PM
+    5: {open: 13*60+30, close: 17*60+30},   // Friday    1:30 PM – 5:30 PM
+    6: {open: 10*60+30, close: 17*60+30},   // Saturday  10:30 AM – 5:30 PM
+    0: {open: 10*60,    close: 11*60}       // Sunday    10:00 AM – 11:00 AM
+  };
+  const SLOT_MIN = 30;
+  const DAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+  const pad = n => String(n).padStart(2,'0');
+  const iso = d => d.getFullYear() + '-' + pad(d.getMonth()+1) + '-' + pad(d.getDate());
+  const fromIso = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d); };
+  const fmtTime = mins => { const h = Math.floor(mins/60), m = mins%60, ap = h >= 12 ? 'PM' : 'AM'; return ((h+11)%12+1) + ':' + pad(m) + ' ' + ap; };
+  const longDate = d => DAYS[d.getDay()] + ', ' + MONTHS[d.getMonth()] + ' ' + d.getDate() + ', ' + d.getFullYear();
+
+  /* highlight today in the hours list */
+  const todayDow = new Date().getDay();
+  document.querySelectorAll('#hoursList li').forEach(li => li.classList.toggle('today', parseInt(li.dataset.day,10) === todayDow));
+
+  const apptDate = document.getElementById('apptDate');
+  const chipsEl = document.getElementById('dateChips');
+  const slotsEl = document.getElementById('slots');
+  const slotsEmpty = document.getElementById('slotsEmpty');
+  const slotsTitle = document.getElementById('slotsTitle');
+  const slotsWrap = document.getElementById('slotsWrap');
+
+  const now = new Date();
+  const todayIso = iso(now);
+  apptDate.min = todayIso;
+  document.getElementById('eventDate').min = todayIso;
+
+  /* slots for a given date (hides times already passed today) */
+  function slotsFor(dateObj){
+    const h = HOURS[dateObj.getDay()];
+    if (!h) return [];
+    const out = [];
+    const nowMins = now.getHours()*60 + now.getMinutes();
+    const isToday = iso(dateObj) === todayIso;
+    for (let t = h.open; t + SLOT_MIN <= h.close; t += SLOT_MIN){
+      if (isToday && t <= nowMins + 60) continue;   // need ~1 hour notice for same-day
+      out.push(t);
+    }
+    return out;
+  }
+
+  /* next 6 available days as quick-pick chips */
+  const upcoming = [];
+  for (let i = 0; i < 60 && upcoming.length < 6; i++){
+    const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i);
+    if (HOURS[d.getDay()] && slotsFor(d).length) upcoming.push(d);
+  }
+  upcoming.forEach(d => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'dchip'; b.dataset.iso = iso(d);
+    b.innerHTML = '<b>' + DAYS[d.getDay()].slice(0,3) + '</b><span>' + MONTHS[d.getMonth()] + ' ' + d.getDate() + '</span>';
+    b.addEventListener('click', () => { apptDate.value = iso(d); onDateChange(); });
+    chipsEl.appendChild(b);
+  });
+
+  function setErr(id, on, msg){ const f = document.getElementById(id); f.classList.toggle('has-error', on); if (msg){ const e = f.querySelector('.err'); if (e) e.textContent = msg; } }
+
+  function onDateChange(){
+    slotsEl.innerHTML = ''; slotsWrap.classList.remove('has-error'); document.getElementById('slotErr').style.display = '';
+    chipsEl.querySelectorAll('.dchip').forEach(c => c.classList.toggle('active', c.dataset.iso === apptDate.value));
+    setErr('f-date', false);
+    if (!apptDate.value){ slotsTitle.textContent = 'Available times'; slotsEmpty.style.display = ''; slotsEmpty.textContent = 'Choose a date to see available times.'; return; }
+
+    const d = fromIso(apptDate.value);
+    if (!HOURS[d.getDay()]){
+      setErr('f-date', true, 'Appointments are available Tuesday, Friday, Saturday and Sunday — please pick one of those days.');
+      slotsTitle.textContent = 'Available times'; slotsEmpty.style.display = ''; slotsEmpty.textContent = 'No sampling appointments on ' + DAYS[d.getDay()] + 's. Try one of the "Next available days" above.';
+      return;
+    }
+    const list = slotsFor(d);
+    slotsTitle.textContent = 'Available times — ' + longDate(d);
+    if (!list.length){ slotsEmpty.style.display = ''; slotsEmpty.textContent = 'No more times available on this day. Please choose another date.'; return; }
+    slotsEmpty.style.display = 'none';
+    list.forEach(t => {
+      const l = document.createElement('label'); l.className = 'slot';
+      l.innerHTML = '<input type="radio" name="slot" value="' + t + '"><span>' + fmtTime(t) + '</span>';
+      slotsEl.appendChild(l);
+    });
+    slotsEl.querySelectorAll('input').forEach(r => r.addEventListener('change', () => { slotsWrap.classList.remove('has-error'); document.getElementById('slotErr').style.display = ''; }));
+  }
+  apptDate.addEventListener('change', onDateChange);
+
+  /* phone formatting */
+  const phone = document.getElementById('phone');
+  phone.addEventListener('input', function(){
+    const d = this.value.replace(/\D/g,'').slice(0,10);
+    this.value = d.length > 6 ? d.slice(0,3)+'-'+d.slice(3,6)+'-'+d.slice(6) : d.length > 3 ? d.slice(0,3)+'-'+d.slice(3) : d;
+    setErr('f-phone', false);
+  });
+  ['name','email'].forEach(id => document.getElementById(id).addEventListener('input', () => setErr('f-' + id, false)));
+  document.getElementById('type').addEventListener('change', () => setErr('f-type', false));
+  document.getElementById('consent').addEventListener('change', () => document.getElementById('consentErr').style.display = '');
+
+  /* ---------- submit ---------- */
+  const form = document.getElementById('apptForm');
+  const card = document.getElementById('formCard');
+  let booked = null;
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    if (form.website.value) return;                      // honeypot: bots fill this in
+    let ok = true;
+
+    if (!document.getElementById('name').value.trim()){ setErr('f-name', true); ok = false; }
+    if (document.getElementById('phone').value.replace(/\D/g,'').length !== 10){ setErr('f-phone', true); ok = false; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(document.getElementById('email').value.trim())){ setErr('f-email', true); ok = false; }
+    if (!document.getElementById('type').value){ setErr('f-type', true); ok = false; }
+
+    let slotVal = (form.querySelector('input[name="slot"]:checked') || {}).value;
+    const dateOk = apptDate.value && HOURS[fromIso(apptDate.value).getDay()];
+    if (!dateOk){ setErr('f-date', true, apptDate.value ? 'Appointments are available Tuesday, Friday, Saturday and Sunday.' : 'Please choose an available date.'); ok = false; }
+    else if (!slotVal){ slotsWrap.classList.add('has-error'); document.getElementById('slotErr').style.display = 'block'; ok = false; }
+
+    if (!document.getElementById('consent').checked){ document.getElementById('consentErr').style.display = 'block'; ok = false; }
+
+    if (!ok){
+      const firstErr = form.querySelector('.has-error, .slots-wrap.has-error') || document.querySelector('#consentErr[style*="block"]');
+      if (firstErr) firstErr.scrollIntoView({behavior:'smooth', block:'center'});
+      return;
+    }
+
+    const flavours = Array.from(form.querySelectorAll('input[name="flavours"]:checked')).map(i => i.value);
+    const d = fromIso(apptDate.value);
+    booked = {
+      name: document.getElementById('name').value.trim(),
+      email: document.getElementById('email').value.trim(),
+      phone: document.getElementById('phone').value,
+      occasion: document.getElementById('type').value,
+      guests: document.getElementById('guests').value,
+      eventDate: document.getElementById('eventDate').value,
+      date: d, start: parseInt(slotVal,10), flavours: flavours,
+      notes: document.getElementById('notes').value.trim()
+    };
+
+    const btn = document.getElementById('submitBtn'), label = document.getElementById('submitLabel');
+    btn.disabled = true; btn.classList.add('loading'); label.textContent = 'Sending…';
+
+    sendRequest(booked).then(function(){
+      document.getElementById('summary').innerHTML =
+        '<div><span>Name</span><b>' + esc(booked.name) + '</b></div>' +
+        '<div><span>Date</span><b>' + longDate(d) + '</b></div>' +
+        '<div><span>Time</span><b>' + fmtTime(booked.start) + ' – ' + fmtTime(booked.start + SLOT_MIN) + '</b></div>' +
+        '<div><span>Where</span><b>Woodbridge Showroom, 23-4040 Steeles Ave W</b></div>' +
+        '<div><span>Occasion</span><b>' + esc(booked.occasion) + '</b></div>' +
+        (flavours.length ? '<div><span>Flavours to try</span><b>' + esc(flavours.join(', ')) + '</b></div>' : '');
+      card.classList.add('done');
+      card.scrollIntoView({behavior:'smooth', block:'start'});
+    }).catch(function(){
+      alert('Sorry — something went wrong sending your request. Please call (905) 850-2253 or try again.');
+    }).then(function(){
+      btn.disabled = false; btn.classList.remove('loading'); label.textContent = 'Request My Free Appointment';
+    });
+  });
+
+  function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+  /* TODO: replace with your real endpoint (email, CRM or booking system) */
+  function sendRequest(payload){
+    // return fetch('/api/appointments', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(payload)}).then(r => { if(!r.ok) throw 0; return r.json(); });
+    return new Promise(function(resolve){ setTimeout(resolve, 900); });
+  }
+
+  /* ---------- Add to calendar (.ics) ---------- */
+  document.getElementById('icsBtn').addEventListener('click', function(){
+    if (!booked) return;
+    const d = booked.date;
+    const stamp = (mins) => d.getFullYear() + pad(d.getMonth()+1) + pad(d.getDate()) + 'T' + pad(Math.floor(mins/60)) + pad(mins%60) + '00';
+    const ics = [
+      'BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//iCakes//Appointment//EN','CALSCALE:GREGORIAN','BEGIN:VEVENT',
+      'UID:' + Date.now() + '@icakes.ca',
+      'DTSTAMP:' + new Date().toISOString().replace(/[-:]/g,'').split('.')[0] + 'Z',
+      'DTSTART;TZID=America/Toronto:' + stamp(booked.start),
+      'DTEND;TZID=America/Toronto:' + stamp(booked.start + SLOT_MIN),
+      'SUMMARY:Free Cake Sampling & Consultation — iCakes',
+      'LOCATION:iCakes Woodbridge Showroom\\, 23-4040 Steeles Ave W\\, Woodbridge\\, ON',
+      'DESCRIPTION:Free cake sampling and consultation. Request pending confirmation by email. Questions: (905) 850-2253.',
+      'END:VEVENT','END:VCALENDAR'
+    ].join('\r\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([ics], {type:'text/calendar'}));
+    a.download = 'icakes-cake-sampling.ics';
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+});
+</script>
+</body>
+</html>
